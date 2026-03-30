@@ -1,0 +1,16 @@
+services:
+  app:
+    image: e-commerce-assistant
+    container_name: e-commerce-assistant
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      args:
+        USER_NAME: "${USER_NAME:-app}"
+        USER_ID: "${USER_ID:-1000}"
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+
+
